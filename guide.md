@@ -245,6 +245,54 @@ Now you can launch TLauncher with:
 tlauncher
 ```
 
+## 11. Optional: Add TLauncher to the application menu (start menu)
+
+Create a `.desktop` file so TLauncher appears in the start menu / app launcher with an icon.
+
+First, copy the TLauncher icon from the JAR to the system icons folder:
+
+```bash
+mkdir -p ~/.local/share/icons
+unzip -o -j ~/Downloads/TLauncher.v18/TLauncher.jar "tlauncher.png" -d ~/.local/share/icons
+cp ~/.local/share/icons/tlauncher.png ~/.local/share/icons/tlauncher.png
+```
+
+> If the extract step prints a different filename (e.g. `newTlauncher.png`), copy that one instead:
+> `cp ~/.local/share/icons/newTlauncher.png ~/.local/share/icons/tlauncher.png`
+
+Create the desktop entry:
+
+```bash
+mkdir -p ~/.local/share/applications
+```
+
+```bash
+cat > ~/.local/share/applications/tlauncher.desktop << 'EOF'
+[Desktop Entry]
+Type=Application
+Name=TLauncher
+Comment=Minecraft launcher (Java 17)
+Exec=/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar /home/USER/Downloads/TLauncher.v18/TLauncher.jar
+Icon=tlauncher
+Terminal=false
+Categories=Game;ActionGame;
+StartupNotify=true
+StartupWMClass=TLauncher
+EOF
+```
+
+> Replace `USER` in the `Exec=` line with your username (e.g. `naelrudd`).
+
+Make it executable and refresh the menu cache:
+
+```bash
+chmod +x ~/.local/share/applications/tlauncher.desktop
+kbuildsycoca6 --update   # KDE Plasma
+# or:  update-desktop-database ~/.local/share/applications   # GNOME
+```
+
+Now press `Super` (Windows key) and type **TLauncher** — it should appear in the start menu. Right-click it to pin to the taskbar.
+
 ## Troubleshooting
 
 ### `No match for argument: java-17-openjdk`

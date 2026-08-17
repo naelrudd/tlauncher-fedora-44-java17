@@ -57,6 +57,10 @@ source ~/.bashrc
 tlauncher
 ```
 
+## Optional: start menu shortcut
+
+Full instructions in [`guide.md`](./guide.md#11-optional-add-tlauncher-to-the-application-menu-start-menu) — creates `~/.local/share/applications/tlauncher.desktop` + icon, so TLauncher shows up in the app launcher with one click.
+
 ## Environment tested
 
 - Fedora 44
