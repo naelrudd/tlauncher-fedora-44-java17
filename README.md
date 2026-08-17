@@ -2,6 +2,13 @@
 
 Guide: run TLauncher on Fedora 44 using Eclipse Temurin Java 17, **without** touching system default Java 25.
 
+## Download TLauncher
+
+1. Go to [https://tlauncher.org/](https://tlauncher.org/)
+2. Click **Download** → select **Linux** → click **Show all versions** → click **Direct JAR**
+
+JAR lands in `~/Downloads`.
+
 ## TL;DR
 
 ```bash

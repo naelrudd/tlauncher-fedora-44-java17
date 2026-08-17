@@ -4,6 +4,18 @@ This guide explains how to manually extract a TLauncher `.jar` file in `~/Downlo
 
 > **Important:** This guide does not remove or downgrade the Java version already installed on Fedora. Java 25 can remain the system default; Java 17 is used only for TLauncher.
 
+## 0. Download TLauncher
+
+Download the TLauncher JAR from the official site first:
+
+1. Go to [https://tlauncher.org/](https://tlauncher.org/)
+2. Click **Download**
+3. Select the **Linux** option
+4. Click **Show all versions**
+5. Click **Direct JAR** for the version you want
+
+This downloads a `TLauncher.jar` file (typically to `~/Downloads`).
+
 ## 1. Extract the TLauncher JAR manually
 
 Open Terminal and go to Downloads:
