@@ -387,6 +387,19 @@ Exec=env -u WAYLAND_DISPLAY /usr/lib/jvm/java-17-temurin-jdk/bin/java -jar /home
 
 Check the crash report / game log — if it says `Java Version: 25.0.1, Microsoft`, the game was launched with Java 25, not 17. TLauncher has its own Java settings per version: open TLauncher → **Settings** → **Java** and point it to `/usr/lib/jvm/java-17-temurin-jdk/bin/java` (or let it use the Java 17 you installed in section 7).
 
+### Movement keys (A/S/D) do nothing, but W works and chat typing works
+
+Some builds (e.g. Forge 26.2) bind debug keys (F3+A, F3+D, F3+S, ...) to the same keys as movement. When that happens, movement A/S/D get blocked even though the keys reach the game (typing in chat still works, W still moves).
+
+Fix:
+
+1. In game: `Esc` → **Options** → **Controls**
+2. Look in the **Debug** section for keybinds using A/D/S (they appear as conflicts)
+3. Either set those debug binds to **Unknown**, or press **Reset Key Binds** at the bottom of the screen
+4. Done — test A/D/S movement again
+
+Keys still work in chat but not for movement → debug-key conflict is the usual cause.
+
 ## Final setup
 
 The resulting setup should look like this:

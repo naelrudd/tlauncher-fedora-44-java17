@@ -56,6 +56,7 @@ Step-by-step walkthrough with troubleshooting:
 | `/opt/jdk-17/bin/java: No such file or directory` | Use `/usr/lib/jvm/java-17-temurin-jdk/bin/java` instead |
 | `find` misbehaves (resolves to `fd`) | Not needed; use `ls /usr/lib/jvm/` |
 | Crash: `[0x1000C]Wayland: The platform does not provide the window position` | Launch with `env -u WAYLAND_DISPLAY java ...` (see [guide.md](./guide.md#game-crashes-glfw-error-before-init-0x1000cwayland-the-platform-does-not-provide-the-window-position)) |
+| A/S/D don't move (W works, chat works) | Debug keybind conflict — Controls → Debug section → set conflicting binds to Unknown, or Reset Key Binds (see [guide.md](./guide.md#movement-keys-asd-do-nothing-but-w-works-and-chat-typing-works)) |
 
 ## Optional: alias
 
