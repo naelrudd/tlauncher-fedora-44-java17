@@ -46,6 +46,7 @@ You do **not** need to uninstall Java 25, downgrade Fedora, change default Java,
 Step-by-step walkthrough with troubleshooting:
 
 - [`guide.md`](./guide.md) — extraction, installation, launch, troubleshooting
+- [`player-guide.md`](./player-guide.md) — real-world setup: version matrix (vanilla/Forge/Fabric), mod stack, shader status, mod configs, gotchas
 
 ## Troubleshooting quick reference
 
