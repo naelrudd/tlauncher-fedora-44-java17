@@ -400,6 +400,23 @@ Fix:
 
 Keys still work in chat but not for movement → debug-key conflict is the usual cause.
 
+### A/S/D keys do nothing for movement on Forge builds (vanilla works)
+
+Known TLauncher bug on this setup: **vanilla 26.2 → A/D/S movement works, Forge 26.2 (patched TLauncher build) → A/D/S dead** for movement. W still works, chat typing still works, keybinds and debug keybinds are all clean — the bug is in the patched Forge build itself.
+
+Confirmed by testing:
+- Movement keybind capture shows `A` correctly
+- Rebinding Left to `J` works
+- Mods disabled → still broken (not a mod issue)
+- Debug keybind conflicts cleared → still broken (not a conflict issue)
+- Vanilla 26.2 → works
+
+Workarounds:
+
+1. **Rebind movement to working keys** (Forge with mods): Controls → Left → `J`, Right → `K`, Back → `I` (these are unbound in vanilla).
+2. **Play vanilla 26.2** instead (no Forge, no mods).
+3. **Try Java 17** in TLauncher → Settings → Java → `/usr/lib/jvm/java-17-temurin-jdk/bin/java` (some builds behave differently under Java 17 vs the bundled Java 25).
+
 ## Final setup
 
 The resulting setup should look like this:
