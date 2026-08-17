@@ -284,8 +284,7 @@ cat > ~/.local/share/applications/tlauncher.desktop << 'EOF'
 Type=Application
 Name=TLauncher
 Comment=Minecraft launcher (Java 17)
-Exec=/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar /home/USER/Downloads/TLauncher.v18/TLauncher.jar
-Icon=tlauncher
+Exec=env -u WAYLAND_DISPLAY /usr/lib/jvm/java-17-temurin-jdk/bin/java -jar /home/USER/Downloads/TLauncher.v18/TLauncher.jar
 Terminal=false
 Categories=Game;ActionGame;
 StartupNotify=true
@@ -369,6 +368,24 @@ and verify Java 17 with:
 ```bash
 /usr/lib/jvm/java-17-temurin-jdk/bin/java -version
 ```
+
+### Game crashes: `GLFW error before init: [0x1000C]Wayland: The platform does not provide the window position`
+
+The game fails to initialize its window on Wayland. Fix: launch TLauncher (and the game) through X11/XWayland by clearing `WAYLAND_DISPLAY`:
+
+```bash
+env -u WAYLAND_DISPLAY /usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+Or, if you run TLauncher from the start menu (see section 11), use this `Exec=` line instead:
+
+```text
+Exec=env -u WAYLAND_DISPLAY /usr/lib/jvm/java-17-temurin-jdk/bin/java -jar /home/USER/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+### Game uses the wrong Java version
+
+Check the crash report / game log — if it says `Java Version: 25.0.1, Microsoft`, the game was launched with Java 25, not 17. TLauncher has its own Java settings per version: open TLauncher → **Settings** → **Java** and point it to `/usr/lib/jvm/java-17-temurin-jdk/bin/java` (or let it use the Java 17 you installed in section 7).
 
 ## Final setup
 

@@ -55,6 +55,7 @@ Step-by-step walkthrough with troubleshooting:
 | `No match for argument: temurin-17-jdk` | Enable repo: `sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1`, then `dnf clean all && dnf makecache` |
 | `/opt/jdk-17/bin/java: No such file or directory` | Use `/usr/lib/jvm/java-17-temurin-jdk/bin/java` instead |
 | `find` misbehaves (resolves to `fd`) | Not needed; use `ls /usr/lib/jvm/` |
+| Crash: `[0x1000C]Wayland: The platform does not provide the window position` | Launch with `env -u WAYLAND_DISPLAY java ...` (see [guide.md](./guide.md#game-crashes-glfw-error-before-init-0x1000cwayland-the-platform-does-not-provide-the-window-position)) |
 
 ## Optional: alias
 
