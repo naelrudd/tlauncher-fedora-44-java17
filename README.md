@@ -1,0 +1,64 @@
+# TLauncher on Fedora 44 with Java 17
+
+Guide: run TLauncher on Fedora 44 using Eclipse Temurin Java 17, **without** touching system default Java 25.
+
+## TL;DR
+
+```bash
+# 1. Add Temurin repo
+sudo dnf install adoptium-temurin-java-repository
+sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1
+sudo dnf clean all && sudo dnf makecache
+
+# 2. Install Java 17
+sudo dnf install temurin-17-jdk
+
+# 3. Verify
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -version
+
+# 4. Run TLauncher
+rm -rf ~/.tlauncher/starter
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+## Why Java 17 explicitly?
+
+Fedora 44 ships Java 25 as default. TLauncher needs Java 17. This guide installs Java 17 **alongside**, and launches TLauncher via the full Java 17 binary path — system Java stays untouched.
+
+```text
+Fedora 44
+│
+├── Java 25          (system default — untouched)
+└── Temurin Java 17  (used only by TLauncher)
+```
+
+You do **not** need to uninstall Java 25, downgrade Fedora, change default Java, or touch `/opt`.
+
+## Full guide
+
+Step-by-step walkthrough with troubleshooting:
+
+- [`guide.md`](./guide.md) — extraction, installation, launch, troubleshooting
+
+## Troubleshooting quick reference
+
+| Problem | Fix |
+|---|---|
+| `No match for argument: java-17-openjdk` | Use Temurin repo method (this guide) |
+| `No match for argument: temurin-17-jdk` | Enable repo: `sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1`, then `dnf clean all && dnf makecache` |
+| `/opt/jdk-17/bin/java: No such file or directory` | Use `/usr/lib/jvm/java-17-temurin-jdk/bin/java` instead |
+| `find` misbehaves (resolves to `fd`) | Not needed; use `ls /usr/lib/jvm/` |
+
+## Optional: alias
+
+```bash
+echo "alias tlauncher='/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar'" >> ~/.bashrc
+source ~/.bashrc
+tlauncher
+```
+
+## Environment tested
+
+- Fedora 44
+- TLauncher extracted manually to `~/Downloads/TLauncher.v18/`
+- Temurin JDK 17 (`java-17-temurin-jdk`)

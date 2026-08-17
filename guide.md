@@ -1,0 +1,368 @@
+# Running TLauncher on Fedora 44 with Java 17
+
+This guide explains how to manually extract a TLauncher `.jar` file in `~/Downloads`, install Eclipse Temurin Java 17 alongside the system Java, and run TLauncher with Java 17.
+
+> **Important:** This guide does not remove or downgrade the Java version already installed on Fedora. Java 25 can remain the system default; Java 17 is used only for TLauncher.
+
+## 1. Extract the TLauncher JAR manually
+
+Open Terminal and go to Downloads:
+
+```bash
+cd ~/Downloads
+```
+
+Check the downloaded file:
+
+```bash
+ls
+```
+
+For this guide, assume the file is:
+
+```text
+TLauncher.jar
+```
+
+Create a directory for the extracted launcher:
+
+```bash
+mkdir -p TLauncher.v18
+```
+
+Extract the JAR:
+
+```bash
+cd TLauncher.v18
+jar xf ../TLauncher.jar
+```
+
+Go back to Downloads:
+
+```bash
+cd ~/Downloads
+```
+
+The directory should now look approximately like:
+
+```text
+~/Downloads/
+├── TLauncher.jar
+└── TLauncher.v18/
+    ├── META-INF/
+    └── ...
+```
+
+> If your JAR has a different filename, replace `TLauncher.jar` in the commands above with the actual filename.
+
+## 2. Check the installed Java version
+
+Run:
+
+```bash
+java -version
+```
+
+On Fedora 44, you may see Java 25, for example:
+
+```text
+openjdk version "25.x.x"
+```
+
+Do not remove it. We will install Java 17 separately.
+
+## 3. Install the Eclipse Temurin repository
+
+Install the Fedora Temurin repository package:
+
+```bash
+sudo dnf install adoptium-temurin-java-repository
+```
+
+Confirm the installation when prompted.
+
+## 4. Enable the Temurin repository
+
+Check its status:
+
+```bash
+dnf repolist --all | grep -i temurin
+```
+
+If it says:
+
+```text
+adoptium-temurin-java-repository    Adoptium    disabled
+```
+
+enable it:
+
+```bash
+sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1
+```
+
+Verify:
+
+```bash
+dnf repolist --enabled | grep -i temurin
+```
+
+The repository should now appear as enabled.
+
+## 5. Refresh DNF metadata
+
+Run:
+
+```bash
+sudo dnf clean all
+sudo dnf makecache
+```
+
+Wait until the metadata cache has been created successfully.
+
+## 6. Find Java 17
+
+Search for the available Temurin 17 packages:
+
+```bash
+dnf list --available 'temurin-17*'
+```
+
+You should see packages similar to:
+
+```text
+temurin-17-jdk.x86_64
+temurin-17-jre.x86_64
+temurin-17-jre-headless.x86_64
+```
+
+## 7. Install Temurin JDK 17
+
+Install the JDK:
+
+```bash
+sudo dnf install temurin-17-jdk
+```
+
+Confirm the installation when prompted.
+
+## 8. Verify the Java 17 installation
+
+List the JVM directories:
+
+```bash
+ls /usr/lib/jvm/
+```
+
+On the tested Fedora 44 setup, Java 17 was installed under:
+
+```text
+/usr/lib/jvm/java-17-temurin-jdk
+```
+
+Verify it directly:
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -version
+```
+
+The output should show Java 17.
+
+For example:
+
+```text
+openjdk version "17.0.20"
+Eclipse Temurin
+```
+
+The exact patch version may be different because package versions can change.
+
+## 9. Run TLauncher with Java 17
+
+First, enter the extracted TLauncher directory:
+
+```bash
+cd ~/Downloads/TLauncher.v18
+```
+
+Remove the TLauncher starter cache if a previous launch failed:
+
+```bash
+rm -rf ~/.tlauncher/starter
+```
+
+Then launch TLauncher using Java 17:
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+This explicitly tells TLauncher to use Java 17.
+
+### Why not simply use `java -jar`?
+
+If the system default is Java 25, this:
+
+```bash
+java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+will use Java 25.
+
+Instead, use the full Java 17 path:
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
+This allows Java 25 to remain the system default while TLauncher uses Java 17.
+
+## 10. Optional: Create a convenient launcher command
+
+If you do not want to type the full Java path every time, add an alias.
+
+Open your Bash configuration:
+
+```bash
+nano ~/.bashrc
+```
+
+Add:
+
+```bash
+alias tlauncher='/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar'
+```
+
+Save the file, then reload Bash:
+
+```bash
+source ~/.bashrc
+```
+
+Now you can launch TLauncher with:
+
+```bash
+tlauncher
+```
+
+## Troubleshooting
+
+### `No match for argument: java-17-openjdk`
+
+If this happens:
+
+```text
+No match for argument: java-17-openjdk
+```
+
+use the Temurin repository method in this guide instead.
+
+### `No match for argument: temurin-17-jdk`
+
+Check whether the repository is enabled:
+
+```bash
+dnf repolist --all | grep -i temurin
+```
+
+If it is disabled:
+
+```bash
+sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1
+```
+
+Then refresh:
+
+```bash
+sudo dnf clean all
+sudo dnf makecache
+```
+
+Try again:
+
+```bash
+dnf list --available 'temurin-17*'
+```
+
+### `/opt/jdk-17/bin/java: No such file or directory`
+
+Do not use `/opt/jdk-17` unless you manually installed Java there.
+
+For the installation described in this guide, use:
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java
+```
+
+### `find` behaves unexpectedly
+
+On some systems, `find` may resolve to another utility such as `fd`.
+
+You do not need `find` for this installation. Simply use:
+
+```bash
+ls /usr/lib/jvm/
+```
+
+and verify Java 17 with:
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -version
+```
+
+## Final setup
+
+The resulting setup should look like this:
+
+```text
+Fedora 44
+│
+├── Java 25
+│   └── System default
+│
+└── Eclipse Temurin Java 17
+    └── TLauncher
+```
+
+You do **not** need to:
+
+- uninstall Java 25
+- downgrade Fedora
+- change the system Java default
+- install Java 17 into `/opt`
+- replace the system JVM
+
+TLauncher is simply launched with the Java 17 executable directly.
+
+## Quick install summary
+
+For an already-downloaded and manually extracted TLauncher, the essential commands are:
+
+```bash
+sudo dnf install adoptium-temurin-java-repository
+```
+
+```bash
+sudo dnf config-manager setopt adoptium-temurin-java-repository.enabled=1
+```
+
+```bash
+sudo dnf clean all
+sudo dnf makecache
+```
+
+```bash
+sudo dnf install temurin-17-jdk
+```
+
+```bash
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -version
+```
+
+Then:
+
+```bash
+rm -rf ~/.tlauncher/starter
+/usr/lib/jvm/java-17-temurin-jdk/bin/java -jar ~/Downloads/TLauncher.v18/TLauncher.jar
+```
+
